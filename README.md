@@ -47,6 +47,8 @@
 
 ## 🚀 Getting Started
 
+**Live App:** https://hawa-sathi-k-adx4.vercel.app/
+
 ### Prerequisites
 - Node.js (v18+) & npm
 
