@@ -18,7 +18,10 @@ export default {
         }
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+      },
+      animation: {
+        'spin-slow': 'spin 12s linear infinite',
       }
     },
   },

@@ -74,51 +74,51 @@ export const DIYHacksWizard: React.FC = () => {
     <div className="space-y-6">
       
       {/* Header Banner */}
-      <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl transition-all">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-teal-500/10 text-teal-400 border border-teal-500/20">
+              <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-teal-500/15 text-teal-600 dark:text-teal-400 border border-teal-500/30">
                 Low-Cost Clean Air Engineering
               </span>
-              <span className="text-xs text-slate-400">Tested Science • Open Source</span>
+              <span className="text-xs text-slate-500 dark:text-slate-400">Tested Science • Open Source</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-black text-white mt-2">
+            <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-2">
               Indoor Air Quality (IAQ) Hacks & DIY Purifier Builder
             </h2>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
               Clean indoor air shouldn't cost a fortune. Build high-performance air cleaners and seal draft vulnerabilities using everyday hardware store materials.
             </p>
           </div>
 
           {/* Subtabs */}
-          <div className="flex items-center gap-1.5 p-1 bg-slate-950 rounded-xl border border-slate-800 shrink-0">
+          <div className="flex items-center gap-1.5 p-1 bg-slate-100 dark:bg-slate-950 rounded-2xl border border-slate-200 dark:border-slate-800 shrink-0">
             <button
               onClick={() => setActiveSubTab('corsi')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeSubTab === 'corsi'
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-emerald-500 text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Corsi-Rosenthal Box
             </button>
             <button
               onClick={() => setActiveSubTab('sealing')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeSubTab === 'sealing'
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-emerald-500 text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Draft & Wet Curtain
             </button>
             <button
               onClick={() => setActiveSubTab('plants')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                 activeSubTab === 'plants'
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-emerald-500 text-white shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               Plant Bio-Filtration
@@ -132,9 +132,9 @@ export const DIYHacksWizard: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 animate-in fade-in duration-200">
           
           {/* Controls Column (5 cols) */}
-          <div className="lg:col-span-5 p-6 rounded-3xl bg-slate-900/80 border border-slate-800 space-y-5">
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <Hammer className="w-4 h-4 text-emerald-400" />
+          <div className="lg:col-span-5 p-6 rounded-3xl bg-white/85 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-5 shadow-sm">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <Hammer className="w-4 h-4 text-emerald-500" />
               <span>DIY Purifier Customizer</span>
             </h3>
 

@@ -73,20 +73,20 @@ export const RoutinePlanner: React.FC<RoutinePlannerProps> = ({
     <div className="space-y-6">
       
       {/* Header Banner & Family Profile Toggle */}
-      <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div className="p-6 sm:p-8 rounded-3xl bg-white/85 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6 transition-all">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+            <span className="text-xs px-2.5 py-0.5 rounded-full font-bold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
               GenAI Routine Optimizer
             </span>
-            <span className="text-xs text-slate-400">
+            <span className="text-xs text-slate-500 dark:text-slate-400">
               {hasApiKey ? '✨ Powered by Gemini 1.5' : '⚡ Powered by Built-In AI Engine'}
             </span>
           </div>
-          <h2 className="text-xl sm:text-2xl font-black text-white mt-2">
+          <h2 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mt-2">
             Personalized Low-Emission & Clean Air Daily Schedule
           </h2>
-          <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 max-w-2xl leading-relaxed">
             Tailored to your household's vulnerability, daily commute, and current winter thermal inversion peaks. Minimizes toxic exposure while promoting sustainable, low-emission choices.
           </p>
         </div>
@@ -94,7 +94,7 @@ export const RoutinePlanner: React.FC<RoutinePlannerProps> = ({
         <div className="flex items-center gap-3 shrink-0">
           <button
             onClick={() => setIsConfigOpen(!isConfigOpen)}
-            className="px-4 py-2.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-700 text-xs sm:text-sm font-semibold text-slate-200 transition-all flex items-center gap-2"
+            className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition-all flex items-center gap-2 cursor-pointer"
           >
             <span>{isConfigOpen ? 'Hide Family Profile' : 'Configure Family Profile'}</span>
             <span className="text-slate-400 text-xs">⚙️</span>
@@ -252,60 +252,60 @@ export const RoutinePlanner: React.FC<RoutinePlannerProps> = ({
         <div className="space-y-6 animate-in fade-in duration-300">
           
           {/* Plan Summary Card */}
-          <div className="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950/30 border border-slate-800 shadow-xl">
+          <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-white/95 dark:from-slate-900 via-emerald-50/40 dark:via-slate-900/90 to-teal-50/70 dark:to-emerald-950/30 border border-slate-200 dark:border-slate-800 shadow-xl transition-all">
             <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
               <div className="space-y-2">
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-400">
+                <span className="text-xs font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
                   Target Strategy for Today
                 </span>
-                <h3 className="text-lg sm:text-xl font-extrabold text-white">
+                <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">
                   {plan.headline}
                 </h3>
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-3xl font-medium">
                   {plan.overallStrategy}
                 </p>
                 
                 {/* High Risk Hours Alert */}
                 <div className="flex flex-wrap items-center gap-2 pt-2">
-                  <span className="text-xs font-semibold text-rose-400 flex items-center gap-1">
+                  <span className="text-xs font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5" />
                     Avoid Outdoor Exposure:
                   </span>
                   {plan.highRiskHours.map((hour, idx) => (
-                    <span key={idx} className="text-xs font-bold px-2 py-0.5 rounded-md bg-rose-500/10 text-rose-300 border border-rose-500/20">
+                    <span key={idx} className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-rose-500/10 text-rose-600 dark:text-rose-300 border border-rose-500/20">
                       {hour}
                     </span>
                   ))}
-                  <span className="text-xs font-semibold text-emerald-400 ml-2 flex items-center gap-1">
+                  <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 ml-2 flex items-center gap-1">
                     <Clock className="w-3.5 h-3.5" />
                     Safe Ventilation:
                   </span>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                  <span className="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-300 border border-emerald-500/20">
                     {plan.goldenVentilationWindow}
                   </span>
                 </div>
               </div>
 
               {/* Direct Impact Ledger Tally */}
-              <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 min-w-[240px] space-y-3 shrink-0">
-                <div className="flex items-center justify-between text-xs text-slate-400">
-                  <span className="font-semibold uppercase tracking-wider">Plan Impact</span>
-                  <Award className="w-4 h-4 text-emerald-400" />
+              <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 min-w-[240px] space-y-3 shrink-0 shadow-sm">
+                <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                  <span className="font-bold uppercase tracking-wider">Plan Impact</span>
+                  <Award className="w-4 h-4 text-emerald-500" />
                 </div>
                 <div>
-                  <div className="text-2xl font-extrabold text-emerald-400">
+                  <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
                     +{totalExposureAvoided.toLocaleString()} µg
                   </div>
-                  <div className="text-[11px] text-slate-400">Inhaled PM2.5 Avoided</div>
+                  <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">Inhaled PM2.5 Avoided</div>
                 </div>
-                <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs">
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-xs font-bold">
                   <div>
-                    <span className="font-bold text-white">~{totalCigsAvoided}</span>
-                    <span className="text-slate-400 ml-1">Cigs Equivalent</span>
+                    <span className="text-slate-900 dark:text-white">~{totalCigsAvoided}</span>
+                    <span className="text-slate-500 dark:text-slate-400 ml-1 font-normal">Cigs Eq.</span>
                   </div>
                   <div>
-                    <span className="font-bold text-teal-400">-{totalCO2Saved} kg</span>
-                    <span className="text-slate-400 ml-1">CO₂e</span>
+                    <span className="text-teal-600 dark:text-teal-400">-{totalCO2Saved} kg</span>
+                    <span className="text-slate-500 dark:text-slate-400 ml-1 font-normal">CO₂e</span>
                   </div>
                 </div>
               </div>
@@ -329,39 +329,39 @@ export const RoutinePlanner: React.FC<RoutinePlannerProps> = ({
                 return (
                   <div
                     key={index}
-                    className={`p-5 rounded-2xl border transition-all ${
+                    className={`p-6 rounded-3xl border transition-all shadow-sm ${
                       isExtreme
-                        ? 'bg-rose-950/20 border-rose-500/30'
+                        ? 'bg-rose-50/90 dark:bg-rose-950/20 border-rose-300 dark:border-rose-500/30'
                         : isHigh
-                        ? 'bg-purple-950/20 border-purple-500/30'
+                        ? 'bg-purple-50/90 dark:bg-purple-950/20 border-purple-300 dark:border-purple-500/30'
                         : isCaution
-                        ? 'bg-amber-950/20 border-amber-500/30'
-                        : 'bg-emerald-950/20 border-emerald-500/30'
+                        ? 'bg-amber-50/90 dark:bg-amber-950/20 border-amber-300 dark:border-amber-500/30'
+                        : 'bg-emerald-50/90 dark:bg-emerald-950/20 border-emerald-300 dark:border-emerald-500/30'
                     }`}
                   >
                     <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-3 mb-3">
                       <div className="flex items-center gap-3">
-                        <span className="px-2.5 py-1 rounded-lg text-xs font-mono font-bold bg-slate-900 border border-slate-700 text-white">
+                        <span className="px-3 py-1 rounded-xl text-xs font-mono font-extrabold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-white shadow-sm">
                           {item.timeWindow}
                         </span>
-                        <h4 className="text-sm sm:text-base font-bold text-white">
+                        <h4 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
                           {item.activity}
                         </h4>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <span className="text-[11px] px-2 py-0.5 rounded-full font-medium bg-slate-900 border border-slate-800 text-slate-300 uppercase">
+                        <span className="text-[10px] px-2.5 py-0.5 rounded-full font-bold bg-white/80 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 uppercase shadow-sm">
                           {item.locationType}
                         </span>
                         <span
-                          className={`text-xs px-2.5 py-0.5 rounded-full font-bold uppercase ${
+                          className={`text-xs px-2.5 py-0.5 rounded-full font-black uppercase ${
                             isExtreme
-                              ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40'
+                              ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-500/40'
                               : isHigh
-                              ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40'
+                              ? 'bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-500/40'
                               : isCaution
-                              ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                              : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                              ? 'bg-amber-500/20 text-amber-700 dark:text-amber-300 border border-amber-500/40'
+                              : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40'
                           }`}
                         >
                           {item.riskLevel}
@@ -370,34 +370,34 @@ export const RoutinePlanner: React.FC<RoutinePlannerProps> = ({
                     </div>
 
                     {/* Schedule Recommendations */}
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed mb-4">
+                    <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed mb-4 font-medium">
                       {item.recommendation}
                     </p>
 
                     {/* Low Emission Alternative & Indoor Hack 2-Column Split */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-800/60">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-slate-800/60">
                       
                       {/* Sustainable Alternative */}
-                      <div className="p-3 rounded-xl bg-slate-900/70 border border-teal-500/20 flex items-start gap-2.5">
-                        <Leaf className="w-4 h-4 text-teal-400 shrink-0 mt-0.5" />
+                      <div className="p-3.5 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-teal-200 dark:border-teal-500/20 flex items-start gap-2.5 shadow-sm">
+                        <Leaf className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0 mt-0.5" />
                         <div>
-                          <span className="text-[11px] font-bold text-teal-300 uppercase tracking-wider block">
+                          <span className="text-[11px] font-bold text-teal-700 dark:text-teal-300 uppercase tracking-wider block">
                             Low-Emission Alternative
                           </span>
-                          <p className="text-xs text-slate-300 mt-0.5">
+                          <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 font-medium">
                             {item.lowEmissionAlternative}
                           </p>
                         </div>
                       </div>
 
                       {/* Indoor Air Hack */}
-                      <div className="p-3 rounded-xl bg-slate-900/70 border border-emerald-500/20 flex items-start gap-2.5">
-                        <Zap className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <div className="p-3.5 rounded-2xl bg-white/80 dark:bg-slate-900/70 border border-emerald-200 dark:border-emerald-500/20 flex items-start gap-2.5 shadow-sm">
+                        <Zap className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                         <div>
-                          <span className="text-[11px] font-bold text-emerald-300 uppercase tracking-wider block">
+                          <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider block">
                             Indoor IAQ Hack
                           </span>
-                          <p className="text-xs text-slate-300 mt-0.5">
+                          <p className="text-xs text-slate-600 dark:text-slate-300 mt-0.5 font-medium">
                             {item.indoorHack}
                           </p>
                         </div>
@@ -406,13 +406,13 @@ export const RoutinePlanner: React.FC<RoutinePlannerProps> = ({
                     </div>
 
                     {/* Micro Impact Metric Footnote */}
-                    <div className="mt-3 flex items-center justify-between text-[11px] text-slate-400">
+                    <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
                       <span>Direct Benefit:</span>
-                      <div className="flex items-center gap-3">
-                        <span className="text-emerald-400 font-semibold">
+                      <div className="flex items-center gap-3 font-bold">
+                        <span className="text-emerald-600 dark:text-emerald-400">
                           +{item.exposureAvoidedMicrograms} µg PM2.5 spared
                         </span>
-                        <span className="text-teal-400 font-semibold">
+                        <span className="text-teal-600 dark:text-teal-400">
                           -{item.co2SavedKg} kg CO₂ reduced
                         </span>
                       </div>

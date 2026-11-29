@@ -10,9 +10,13 @@ import { MultimodalAuditor } from './components/MultimodalAuditor';
 import { ImpactDashboard } from './components/ImpactDashboard';
 import { AIAssistantChat } from './components/AIAssistantChat';
 import { ApiKeyModal } from './components/ApiKeyModal';
-import { RefreshCw, AlertCircle, HeartHandshake, Shield } from 'lucide-react';
+import { CleanCommuteRadar } from './components/CleanCommuteRadar';
+import { LungHealthTracker } from './components/LungHealthTracker';
+import { CommunitySmogMap } from './components/CommunitySmogMap';
+import { RefreshCw, AlertCircle, Shield } from 'lucide-react';
 
 const STORAGE_PROFILE_KEY = 'HAWA_SATHI_PROFILE';
+const STORAGE_THEME_KEY = 'HAWA_SATHI_THEME';
 
 export const App: React.FC = () => {
   const [currentLocation, setCurrentLocation] = useState<LocationData>(PRESET_LOCATIONS[0]); // Delhi (NCR)
@@ -22,6 +26,31 @@ export const App: React.FC = () => {
   const [hasApiKey, setHasApiKey] = useState<boolean>(false);
   const [isApiKeyModalOpen, setIsApiKeyModalOpen] = useState<boolean>(false);
   const [voiceEnabled, setVoiceEnabled] = useState<boolean>(false);
+
+  // Radiant Theme System (defaults to bright daylight, with smooth toggle)
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      const stored = localStorage.getItem(STORAGE_THEME_KEY);
+      return stored ? stored === 'dark' : false; // Default to radiant bright daylight mode
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    if (isDark) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+    try {
+      localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
+    } catch {}
+  }, [isDark]);
+
+  const handleToggleTheme = () => {
+    setIsDark(!isDark);
+  };
 
   // Household Demographics
   const [familyProfile, setFamilyProfile] = useState<FamilyProfile>(() => {
@@ -84,7 +113,9 @@ export const App: React.FC = () => {
   const todayCO2Saved = plan?.timeline.reduce((acc, item) => acc + (item.co2SavedKg || 0), 0) || 0;
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-emerald-500 selection:text-white">
+    <div className={`min-h-screen flex flex-col font-sans transition-colors duration-300 ${
+      isDark ? 'bg-ambient-dark text-slate-100' : 'bg-ambient-light text-slate-900'
+    }`}>
       
       {/* Top Header */}
       {aqiData && (
@@ -100,6 +131,8 @@ export const App: React.FC = () => {
           activeTab={activeTab}
           onChangeTab={setActiveTab}
           todayCO2Saved={Math.round(todayCO2Saved * 10) / 10}
+          isDark={isDark}
+          onToggleTheme={handleToggleTheme}
         />
       )}
 
@@ -107,10 +140,14 @@ export const App: React.FC = () => {
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {isLoadingAQI ? (
           <div className="flex flex-col items-center justify-center py-32 space-y-4">
-            <RefreshCw className="w-10 h-10 text-emerald-400 animate-spin" />
+            <RefreshCw className="w-10 h-10 text-emerald-500 animate-spin" />
             <div className="text-center">
-              <h3 className="text-base font-bold text-white">Connecting to Atmospheric Telemetry...</h3>
-              <p className="text-xs text-slate-400 mt-1">Retrieving hourly PM2.5 and boundary inversion layers for {currentLocation.name}</p>
+              <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                Connecting to Atmospheric Telemetry...
+              </h3>
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                Retrieving hourly PM2.5 and boundary inversion layers for {currentLocation.name}
+              </p>
             </div>
           </div>
         ) : aqiData ? (
@@ -133,6 +170,29 @@ export const App: React.FC = () => {
                 onUpdatePlan={setPlan}
                 hasApiKey={hasApiKey}
                 onOpenApiKeyModal={() => setIsApiKeyModalOpen(true)}
+              />
+            )}
+
+            {activeTab === 'commute' && (
+              <CleanCommuteRadar
+                aqiData={aqiData}
+                location={currentLocation}
+                isDark={isDark}
+              />
+            )}
+
+            {activeTab === 'health' && (
+              <LungHealthTracker
+                aqiData={aqiData}
+                isDark={isDark}
+              />
+            )}
+
+            {activeTab === 'community' && (
+              <CommunitySmogMap
+                location={currentLocation}
+                aqiData={aqiData}
+                isDark={isDark}
               />
             )}
 
@@ -161,10 +221,10 @@ export const App: React.FC = () => {
             )}
           </>
         ) : (
-          <div className="text-center py-20 p-8 rounded-3xl bg-slate-900 border border-slate-800">
-            <AlertCircle className="w-10 h-10 text-rose-400 mx-auto mb-3" />
-            <h3 className="text-base font-bold text-white">Atmospheric Data Unavailable</h3>
-            <p className="text-xs text-slate-400 mt-1 mb-4">Could not retrieve air quality data. Please check connection and try again.</p>
+          <div className="text-center py-20 p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+            <AlertCircle className="w-10 h-10 text-rose-500 mx-auto mb-3" />
+            <h3 className="text-base font-bold text-slate-900 dark:text-white">Atmospheric Data Unavailable</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 mb-4">Could not retrieve air quality data. Please check connection and try again.</p>
             <button
               onClick={() => setCurrentLocation({ ...currentLocation })}
               className="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold"
@@ -176,19 +236,21 @@ export const App: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-800/80 bg-slate-950/80 backdrop-blur py-6 mt-12 text-center text-xs text-slate-500">
+      <footer className={`border-t py-6 mt-12 text-center text-xs transition-colors duration-300 ${
+        isDark ? 'border-slate-800/80 bg-slate-950/80 text-slate-500' : 'border-slate-200/90 bg-white/70 text-slate-600'
+      }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-emerald-400" />
-            <span className="font-semibold text-slate-400">Hawa Sathi (हवा साथी)</span>
+            <Shield className="w-4 h-4 text-emerald-500" />
+            <span className="font-bold text-slate-800 dark:text-slate-300">Hawa Sathi (हवा साथी)</span>
             <span>— Open Clean-Air Intelligence</span>
           </div>
-          <div className="flex items-center gap-4 text-[11px]">
-            <span>Grounded on WHO 2021 & CPCB Standards</span>
+          <div className="flex items-center gap-4 text-[11px] text-slate-500">
+            <span>WHO 2021 & CPCB Standards</span>
             <span>•</span>
-            <span>Open-Meteo Air Quality Telemetry</span>
+            <span>Open-Meteo Air Telemetry</span>
             <span>•</span>
-            <span>Gemini AI Multimodal</span>
+            <span>Google Gemini Multimodal AI</span>
           </div>
         </div>
       </footer>
